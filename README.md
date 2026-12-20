@@ -1,10 +1,18 @@
-# VelaStream
+![VelaStream Android edition](docs/screenshots/velastream.svg)
 
 **Developed by Shanmukh Sharma** · Custom Android edition
 
 Stream authorized torrents while they download, play local transfers in the built-in player and organize your library on an ARM64 Android phone or TV.
 
 [Android builds](https://github.com/0xSHSH/velastream/actions/workflows/android.yml) · [Privacy](PRIVACY.md) · [License](LICENSE) · [Notices and source history](NOTICE.md)
+
+## Screenshots
+
+| Library | Ready filter | Settings | Appearance |
+| :---: | :---: | :---: | :---: |
+| [![Library with download progress and four sample videos](docs/screenshots/library.png)](docs/screenshots/library.png) | [![Ready filter showing two completed downloads](docs/screenshots/ready.png)](docs/screenshots/ready.png) | [![Playback, storage and network settings](docs/screenshots/settings.png)](docs/screenshots/settings.png) | [![Dark mode, color palettes and motion controls](docs/screenshots/appearance.png)](docs/screenshots/appearance.png) |
+
+Select a screenshot to view it at full size. These Android UI tests use sample downloads with video thumbnails disabled.
 
 ## Try the app
 

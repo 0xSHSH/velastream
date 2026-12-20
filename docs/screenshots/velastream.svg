@@ -1,0 +1,28 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="title">
+  <title id="title">VelaStream — Android edition</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".32">
+      <stop stop-color="#071521"/><stop offset=".55" stop-color="#0d2732"/><stop offset="1" stop-color="#1c1c3d"/>
+    </linearGradient>
+    <linearGradient id="wave"><stop stop-color="#52e8c3"/><stop offset="1" stop-color="#aa99ff"/></linearGradient>
+    <clipPath id="clip"><rect width="1200" height="230" rx="30"/></clipPath>
+    <path id="ripple" d="M640 184 C740 187 720 20 900 91 S1110 226 1400 -40" fill="none" stroke="url(#wave)" stroke-width="2"/>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="1200" height="230" fill="url(#night)"/>
+    <g transform="translate(165 0) scale(.77 1)" opacity=".58">
+      <use xlink:href="#ripple" y="-60"/><use xlink:href="#ripple" y="-48"/><use xlink:href="#ripple" y="-36"/>
+      <use xlink:href="#ripple" y="-24"/><use xlink:href="#ripple" y="-12"/><use xlink:href="#ripple"/>
+      <use xlink:href="#ripple" y="12"/><use xlink:href="#ripple" y="24"/><use xlink:href="#ripple" y="36"/>
+      <use xlink:href="#ripple" y="48"/><use xlink:href="#ripple" y="60"/>
+    </g>
+    <g transform="translate(7 6) scale(2)">
+      <path fill="#52e8c3" d="M24 33L39 33L53 59L68 33L83 33L54 83Z"/>
+      <path fill="#aa99ff" d="M48 26L65 36L48 46Z"/>
+    </g>
+    <g font-family="DejaVu Sans, sans-serif">
+      <text x="205" y="123" font-weight="700" font-size="68" letter-spacing="-3" fill="#f1fcff">VelaStream</text>
+      <text x="210" y="166" font-size="19" letter-spacing="5" fill="#8cebd8">ANDROID EDITION</text>
+    </g>
+  </g>
+</svg>
