@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gold3" x1="120" y1="100" x2="400" y2="412" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCE79C"/>
+      <stop offset="0.5" stop-color="#E5B946"/>
+      <stop offset="1" stop-color="#B07A18"/>
+    </linearGradient>
+    <linearGradient id="node3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF5C8"/>
+      <stop offset="1" stop-color="#D49A24"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 256) scale(0.68) translate(-256 -256)">
+    <circle cx="256" cy="256" r="184" fill="none" stroke="#E2B84A" stroke-opacity="0.24" stroke-width="4" stroke-dasharray="10 10"/>
+    <path d="M182 127 L405 256 L182 385 Z" fill="url(#gold3)" fill-opacity="0.18" stroke="url(#gold3)" stroke-width="30" stroke-linejoin="round"/>
+    <circle cx="182" cy="127" r="35" fill="url(#node3)" stroke="#161513" stroke-width="9"/>
+    <circle cx="182" cy="385" r="35" fill="url(#node3)" stroke="#161513" stroke-width="9"/>
+    <circle cx="405" cy="256" r="35" fill="url(#node3)" stroke="#161513" stroke-width="9"/>
+  </g>
+</svg>
