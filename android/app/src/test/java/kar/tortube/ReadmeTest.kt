@@ -38,7 +38,7 @@ class ReadmeTest {
             listOf(file),setOf(0),paused=paused,addedAt=mb)
     }
     @Test fun library() {
-        val state = UiState(engineReady=true,activeTab=MainTab.Library,library=listOf(
+        val state = UiState(engineReady=true,activeTab=MainTab.Library,homeLayout=HomeLayout.Small,library=listOf(
             sample("Northern Lights", 860, 0.64),
             sample("Along the Pacific", 710, 1.0),
             sample("Island Trails", 520, 0.38, true),
@@ -53,7 +53,7 @@ class ReadmeTest {
             }
         }
         snap("library")
-        ui.onNodeWithText("Ready 2").performClick()
+        ui.onNodeWithText("Ready",substring=true).performClick()
         snap("ready")
     }
     @Test fun settings() {

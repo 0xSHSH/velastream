@@ -12,7 +12,7 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun rememberVideoPreviews(entry: DownloadEntry, fileIndex: Int? = null): List<Bitmap>? {
-    val repository = (LocalContext.current.applicationContext as WebtorApp).thumbnails
+    val repository = (LocalContext.current.applicationContext as? WebtorApp)?.thumbnails ?: return emptyList()
     val owner = LocalLifecycleOwner.current
     val video = previewVideo(entry, fileIndex)
     val identity = video?.let { ThumbnailRepository.cacheKey(entry, it) }
