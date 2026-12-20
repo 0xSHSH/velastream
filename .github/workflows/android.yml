@@ -21,7 +21,11 @@ jobs:
       - run: |
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify VelaStream-debug.apk
           sha256sum VelaStream-debug.apk > VelaStream-debug.apk.sha256
+          sha=$(cut -d' ' -f1 VelaStream-debug.apk.sha256)
+          jq -n --arg sha "$sha" '{applicationId:"com.shanmukhsharma.velastream",versionName:"1.0.0",versionCode:1,apk:"VelaStream-debug.apk",sha256:$sha}' > update.json
       - uses: actions/upload-artifact@v6
         with:
           name: VelaStream-arm64-debug
-          path: VelaStream-debug.apk*
+          path: |
+            VelaStream-debug.apk*
+            update.json

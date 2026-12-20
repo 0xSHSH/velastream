@@ -1,21 +1,17 @@
-# Privacy policy: Torrent Player
+# VelaStream Android privacy notes
 
-Last updated: 2026-10-26
+This private Android edition connects to other devices and outside services. It does not require a VelaStream account. The app does not automatically check for upstream releases.
 
-Torrent Player (`torrentplayer.app` on Google Play, `webtor.app` on F-Droid
-and GitHub) is a free, open-source BitTorrent client for Android. This policy
-explains what the app does with information. The source code is at
-<https://github.com/karmugilen/torrent-player>.
+## Discovery and search
 
-## What the developer collects
+Home and Trending can connect to peers and public signaling relays when the app opens. Peers can receive search terms, activity signals, network addresses, magnet metadata and thumbnails. Searches can also reach external web providers. Use the Library search for local filtering.
 
-Nothing. The app has no accounts, advertising, analytics, crash reporting or
-telemetry, and it sends nothing to the developer. There is no developer server.
+Removing a library entry does not recall data shared with peers. Metadata and previews may remain in the local relay cache and be shared again. An optional background relay can keep running outside the app.
 
 ## What stays on your phone
 
 Your torrent list, settings, playback positions, downloaded files, caches
-(peer addresses, DHT contacts, video previews) are stored only on your device. Android's backup
+(peer addresses, DHT contacts, video previews) are stored on your device. Android's backup
 covers only the app's settings file. Uninstalling the app deletes its private
 data; files you saved to a shared folder stay where you put them.
 
@@ -60,10 +56,4 @@ The app is not directed at children.
 
 ## Your responsibility
 
-Only download and share content you have the right to. The app has no built-in
-torrent search.
-
-## Changes and contact
-
-Changes to this policy are published in this file with a new date. Questions:
-<https://github.com/karmugilen/torrent-player/issues>.
+Only download and share content you have the right to.

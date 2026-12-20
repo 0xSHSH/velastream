@@ -474,6 +474,11 @@ fun LibraryScreen(
             // Keep controls available even for a single download.
             if (state.library.isNotEmpty() || query.isNotEmpty() || filter != LibraryFilter.ALL) item {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    VelaLibraryHeader(
+                        entries = state.library,
+                        canReset = query.isNotEmpty() || filter != LibraryFilter.ALL,
+                        onReset = { query = ""; filter = LibraryFilter.ALL },
+                    )
                     OutlinedTextField(
                         value = query,
                         onValueChange = { query = it },
@@ -1230,4 +1235,43 @@ private fun StatusMark(entry: DownloadEntry) {
         style = MaterialTheme.typography.labelSmall,
         color = fg,
     )
+}
+
+@Composable
+private fun VelaLibraryHeader(entries: List<DownloadEntry>, canReset: Boolean, onReset: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val totals = remember(entries) {
+        val downloads = entries.filter { !it.directPlay && it.total > 0 }
+        downloads.sumOf { it.downloaded.coerceIn(0L, it.total) } to downloads.sumOf { it.total }
+    }
+    val (received, total) = totals
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
+            .background(androidx.compose.ui.graphics.Brush.linearGradient(
+                listOf(colors.primaryContainer, colors.surfaceContainerHigh)
+            )).padding(horizontal = 18.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("My library", style = MaterialTheme.typography.titleLarge,
+                    color = colors.onPrimaryContainer, fontWeight = FontWeight.Bold)
+                Text(if (entries.size == 1) "1 item" else "${entries.size} items",
+                    color = colors.onPrimaryContainer, style = MaterialTheme.typography.bodySmall)
+            }
+            if (canReset) {
+                FilledTonalButton(onClick = onReset) { Text("Clear filters") }
+            }
+        }
+        if (total > 0) {
+            LinearProgressIndicator(
+                progress = { (received.toDouble() / total).toFloat() },
+                modifier = Modifier.fillMaxWidth().height(6.dp).clip(CircleShape),
+                color = colors.primary,
+                trackColor = colors.onPrimaryContainer.copy(alpha = 0.14f),
+            )
+            Text("${formatBytes(received)} of ${formatBytes(total)} downloaded",
+                color = colors.onPrimaryContainer, style = MaterialTheme.typography.labelMedium)
+        }
+    }
 }

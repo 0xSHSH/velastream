@@ -1,13 +1,15 @@
 # Third-party notices
 
-Torrent Player's own code is under the [MIT License](LICENSE). The torrent engine in `engine-rs/` is under the
+VelaStream is Shanmukh Sharma's customized Android edition of [TorTube v1.0.0](https://github.com/karmugilen/TorTube/tree/89b30f17191efc3f125785d9391b55f613f18d3b) by karmugilen. Changes include Android identity, launcher artwork, theme, library controls, search, update behavior and build automation. The quick build reuses unchanged ARM64 engine and player libraries from the [original APK](https://github.com/karmugilen/TorTube/releases/tag/v1.0.0).
+
+The Android client is under the [MIT License](LICENSE). The torrent engine in `engine-rs/` is under the
 [Mozilla Public License 2.0](engine-rs/LICENSE); see [engine-rs/NOTICE.md](engine-rs/NOTICE.md). The Rust crates
 linked into the engine are listed in [rust-dependencies.txt](android/app/src/main/assets/licenses/rust-dependencies.txt),
 and the peer map data in [peer-map-data.txt](android/app/src/main/assets/licenses/peer-map-data.txt).
 
 ## Built-in video player
 
-Since 2.4.4 the APK includes native libraries that [android/mpv/build.sh](android/mpv/build.sh) builds from
+The APK includes native libraries that [android/mpv/build.sh](android/mpv/build.sh) builds from
 source at the tags below. mpv is built with `-Dgpl=false` and FFmpeg without `--enable-gpl` or
 `--enable-version3`, so every library is under a license that allows linking from MIT code. Each is a separate
 shared library (`lib/arm64-v8a/*.so`) that can be replaced.
