@@ -155,8 +155,10 @@ fun List<DownloadEntry>.stableLibrarySort(sort: LibrarySort): List<DownloadEntry
     LibrarySort.STATUS -> sortedWith(compareBy<DownloadEntry> { it.stateLabel() }.thenByDescending { it.addedAt }.thenBy { it.key })
 }
 
+private val libraryWhitespace = Regex("""\s+""")
+
 fun List<DownloadEntry>.filterLibrary(query: String): List<DownloadEntry> {
-    val terms = query.trim().split(Regex("\s+")).filter { it.isNotEmpty() }.distinct()
+    val terms = query.trim().split(libraryWhitespace).filter { it.isNotEmpty() }.distinct()
     if (terms.isEmpty()) return this
     return filter { entry ->
         terms.all { term ->
