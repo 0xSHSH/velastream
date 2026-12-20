@@ -1,0 +1,27 @@
+name: Render Android gallery
+on:
+  push:
+    branches: [docs/render-vela]
+permissions:
+  contents: read
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - run: |
+          cd android
+          ./gradlew --no-daemon --no-configuration-cache --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pkotlin.compiler.execution.strategy=in-process -x :app:buildRustEngine -x :app:buildPlayerLibs :app:testDebugUnitTest --tests kar.tortube.ReadmeTest
+      - if: always()
+        run: |
+          for file in android/app/build/gallery/*.png; do
+            echo "START_IMAGE $(basename "$file")"
+            base64 -w 2000 "$file"
+            echo END_IMAGE
+          done
