@@ -16,6 +16,7 @@ jobs:
           java-version: '17'
           cache: gradle
       - run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;28.2.13676358" "build-tools;35.0.0"
           cd android
           ./gradlew --no-daemon --no-configuration-cache --max-workers=2 -Dorg.gradle.jvmargs=-Xmx4g -Pkotlin.compiler.execution.strategy=in-process -x :app:buildRustEngine -x :app:buildPlayerLibs :app:testDebugUnitTest --tests kar.tortube.ReadmeTest
       - if: always()
