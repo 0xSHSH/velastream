@@ -4,7 +4,7 @@
 
 Stream authorized torrents while they download, play local transfers in the built-in player and organize your library on an ARM64 Android phone or TV.
 
-[Android builds](https://github.com/0xSHSH/velastream/actions/workflows/android.yml) · [Privacy](PRIVACY.md) · [License](LICENSE) · [Notices and source history](NOTICE.md)
+**[Download APK · v1.0.0](https://github.com/0xSHSH/velastream/releases/download/v1.0.0/VelaStream-v1.0.0-release.apk)** · [Release notes and checksum](https://github.com/0xSHSH/velastream/releases/tag/v1.0.0) · [Debug builds](https://github.com/0xSHSH/velastream/actions/workflows/android.yml) · [Privacy](PRIVACY.md) · [License](LICENSE) · [Notices and source history](NOTICE.md)
 
 ## Screenshots
 
@@ -14,14 +14,14 @@ Stream authorized torrents while they download, play local transfers in the buil
 
 Select a screenshot to view it at full size. These Android UI tests use sample downloads with video thumbnails disabled.
 
-## Try the app
+## Install the signed APK
 
-1. Sign in to GitHub with access to this repository. Open **Android builds** and choose a successful run on `main`.
-2. Download **VelaStream-arm64-debug** under **Artifacts** and extract it. On Linux, run `sha256sum -c VelaStream-debug.apk.sha256` in that directory.
-3. Install `VelaStream-debug.apk` on Android 8.0 or newer (ARM64). Saving to shared Downloads requires Android 10 or newer. The default destination is `Downloads/VelaStream`.
-4. Open a legal test torrent, such as an official Linux distribution torrent. For streaming, choose a video you have permission to share and select Direct Play. The feed depends on available peers and may start empty.
+1. Sign in with GitHub access to this private repository. Download [VelaStream-v1.0.0-release.apk](https://github.com/0xSHSH/velastream/releases/download/v1.0.0/VelaStream-v1.0.0-release.apk) on an ARM64 Android 8.0+ phone or TV.
+2. To verify the file, download the [SHA-256 checksum](https://github.com/0xSHSH/velastream/releases/download/v1.0.0/VelaStream-v1.0.0-release.apk.sha256) into the same folder. On Linux run `sha256sum -c VelaStream-v1.0.0-release.apk.sha256`.
+3. Open the APK to install. Saving to shared Downloads requires Android 10 or newer. The default destination is `Downloads/VelaStream`.
+4. Try an official Linux distribution torrent or a video you have permission to share. Select Direct Play to stream video. The feed depends on available peers and may start empty.
 
-This is a debug build. Each fresh CI runner may generate a different signing key. Android can reject an in-place upgrade. Back up your data before uninstalling. A stable release needs a private signing key and a higher version code.
+**Switching from a debug build?** Android requires matching signing keys for an in-place upgrade. Back up important data before uninstalling an older debug build. Updates are manual through [GitHub Releases](https://github.com/0xSHSH/velastream/releases).
 
 ## Inside the library
 
@@ -40,13 +40,13 @@ BitTorrent exposes your IP address to peers. Search queries and media metadata c
 
 ## Build and test
 
-Use Linux, JDK 17, Android SDK 36, Build Tools 35.0.0, NDK 28.2.13676358, curl, unzip and GNU coreutils. Set `ANDROID_HOME` and start in a clean checkout.
+Use Linux, JDK 17, Android SDK 36, Build Tools 35.0.0, NDK 28.2.13676358, the GitHub CLI, unzip and GNU coreutils. Set `ANDROID_HOME` and start in a clean checkout. Sign in with `gh auth login` for private release access or set `VELASTREAM_BASE_APK` to a local copy of the signed VelaStream v1.0.0 APK.
 
 ```bash
 bash scripts/vela-debug.sh
 ```
 
-The script verifies the pinned v1.0.0 APK digest, extracts only the required ARM64 native libraries, compiles the Android client and runs the VelaStream library tests. It writes `VelaStream-debug.apk` at the repository root. Run this in a separate checkout from native development as it replaces generated JNI libraries.
+The script verifies the pinned VelaStream v1.0.0 APK digest, extracts only the required ARM64 native libraries, compiles the Android client and runs the VelaStream library tests. It writes `VelaStream-debug.apk` at the repository root. Run this in a separate checkout from native development as it replaces generated JNI libraries.
 
 For native source changes, install the toolchains described in [the player build](android/mpv/build.sh) and [the engine build](engine-rs/build-android.sh), then run `cd android && ./gradlew :app:assembleDebug` in a clean checkout. The quick build bypasses both native build tasks.
 

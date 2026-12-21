@@ -3,8 +3,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/base.apk"; rmdir "$tmp"' EXIT
-curl -fsSL --retry 3 https://github.com/karmugilen/TorTube/releases/download/v1.0.0/TorTube-v1.0.0-release.apk -o "$tmp/base.apk"
-echo "3d74b147cdb71a46675a7b99bc6b19fd072f086226b3c6af04ea208889ce1f12  $tmp/base.apk" | sha256sum -c -
+# The upstream v1.0.0 asset was replaced. Pin our signed copy of the original native libraries.
+if [[ -n "${VELASTREAM_BASE_APK:-}" ]]; then
+  cp "$VELASTREAM_BASE_APK" "$tmp/base.apk"
+else
+  gh release download v1.0.0 --repo 0xSHSH/velastream \
+    --pattern VelaStream-v1.0.0-release.apk --output "$tmp/base.apk"
+fi
+echo "328aa95366fb9805322e651154a910baeaccc4143bb21f198b4cc28043b3eb60  $tmp/base.apk" | sha256sum -c -
 cd android
 dest=app/src/main/jniLibs/arm64-v8a
 mkdir -p "$dest"
