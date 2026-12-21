@@ -1,0 +1,31 @@
+name: Stage signed APK
+on:
+  push:
+    branches: [build/vela-signed-1.0.0]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify and stage the three release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          apk=VelaStream-v1.0.0-release.apk
+          sha=328aa95366fb9805322e651154a910baeaccc4143bb21f198b4cc28043b3eb60
+          echo "$sha  $apk" > "$apk.sha256"
+          sha256sum -c "$apk.sha256"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)
+          "${tools}apksigner" verify --verbose --print-certs "$apk" | tee verification
+          grep -i 'certificate SHA-256 digest: be1bb940971aab5890d95a1258b7496e3ba1ce4ba02c96f406f4e7b3ddc54f54' verification
+          "${tools}aapt" dump badging "$apk" > badging
+          grep "package: name='com.shanmukhsharma.velastream' versionCode='1' versionName='1.0.0'" badging
+          jq -n --arg sha "$sha" --arg apk "$apk" '{applicationId:"com.shanmukhsharma.velastream",versionName:"1.0.0",versionCode:1,apk:$apk,sha256:$sha}' > update.json
+          gh api repos/0xSHSH/velastream/releases/490814713 | jq -e '.draft and .tag_name == "v1.0.0"'
+          gh release upload v1.0.0 "$apk" "$apk.sha256" update.json --repo 0xSHSH/velastream
