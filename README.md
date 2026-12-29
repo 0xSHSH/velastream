@@ -57,3 +57,10 @@ CI verifies the APK signature and packages a SHA-256 checksum and matching `upda
 - Confirm the VelaStream icon and Settings → About credit.
 - Pause and resume a test transfer. Check the Paused filter and the progress total.
 - Open a permitted video, seek, rotate and resume playback. Check TV focus navigation separately.
+
+
+---
+
+If you found this repository useful, you can support [Shanmukh Sharma’s open-source work](https://buymeacoffee.com/shanmukhsharma).
+
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=000000)](https://buymeacoffee.com/shanmukhsharma)
